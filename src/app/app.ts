@@ -10,4 +10,13 @@ import { Counter } from './counter/counter';
 })
 export class App {
   protected title = 'First Angular Application';
+  logoSrc = 'https://upload.wikimedia.org/wikipedia/commons/c/cf/Angular_full_color_logo.svg';
+  counter = {name: 'Dishes', id: 1};
+  aim = 5;
+
+  countChanged(count: number) {
+    if (count === this.aim) {
+      alert('Goal reached');
+    }
+  }
 }

@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-counter',
@@ -7,9 +8,15 @@ import { Component } from '@angular/core';
   styleUrl: './counter.scss'
 })
 export class Counter {
+  @Input() aim = 10;
+
+  @Input({required: false}) counter?: {name: string, id: number};
   count = 0;
+
+  @Output() countChange = new EventEmitter<number>();
 
   incrementCounter() {
     this.count = this.count + 1;
+    this.countChange.emit(this.count);
   }
 }
